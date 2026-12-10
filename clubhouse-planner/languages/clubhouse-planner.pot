@@ -926,3 +926,12 @@ msgstr ""
 
 msgid "The caption is the name shown together with the hours, e.g. \"Whole day 11:00–11:00\". Leave it empty to use the default name."
 msgstr ""
+
+msgid "Confirmed – free of charge"
+msgstr ""
+
+msgid "Your booking is now confirmed. It is free of charge, so no payment is needed. Welcome!"
+msgstr ""
+
+msgid "A fee of 0 kr counts as free of charge in the same way, whether you type it or it comes from the standard fee."
+msgstr ""

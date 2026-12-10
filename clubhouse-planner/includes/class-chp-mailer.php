@@ -25,7 +25,9 @@ class CHP_Mailer {
 
 	/** Step 3: payment received, booking fully confirmed. */
 	public static function confirmed( object $booking, string $note = '' ): bool {
-		return self::deliver( 'confirmed', $booking, $booking->email, $note );
+		// A booking that costs nothing was not paid for, so it gets its own text.
+		$free = null !== $booking->fee && 0 === (int) $booking->fee;
+		return self::deliver( $free ? 'confirmed_free' : 'confirmed', $booking, $booking->email, $note );
 	}
 
 	/** Heads-up to the treasurer: a booking is close and still unpaid. */
@@ -91,6 +93,15 @@ class CHP_Mailer {
 				'subject'      => __( 'Stugan Booking confirmed (#{booking_id})', 'clubhouse-planner' ),
 				'body'         => $greet
 					. '<p>' . __( 'We have received your payment and your booking is now confirmed. Welcome!', 'clubhouse-planner' ) . '</p>'
+					. '{key_box}'
+					. '{note}{summary}',
+				'placeholders' => array_merge( $common, array( '{key_box}', '{note}' ) ),
+			),
+			'confirmed_free'   => array(
+				'label'        => __( 'Confirmed – free of charge', 'clubhouse-planner' ),
+				'subject'      => __( 'Stugan Booking confirmed (#{booking_id})', 'clubhouse-planner' ),
+				'body'         => $greet
+					. '<p>' . __( 'Your booking is now confirmed. It is free of charge, so no payment is needed. Welcome!', 'clubhouse-planner' ) . '</p>'
 					. '{key_box}'
 					. '{note}{summary}',
 				'placeholders' => array_merge( $common, array( '{key_box}', '{note}' ) ),

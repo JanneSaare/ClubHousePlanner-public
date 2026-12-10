@@ -162,11 +162,18 @@ $local = CHP_Bookings::is_local( $booking );
 		if ( ! free ) { return; }
 		var form = free.form, fee = document.getElementById( 'chp-fee' ), button = form.querySelector( 'button[type="submit"]' );
 		var wasRequired = fee.required;
+		// A fee of 0 is free of charge too: the booking is confirmed straight away.
+		function sync() {
+			var zero = ! free.checked && fee.value !== '' && Number( fee.value ) === 0;
+			button.textContent = ( free.checked || zero ) ? button.dataset.labelFree : button.dataset.label;
+		}
 		free.addEventListener( 'change', function () {
 			fee.disabled = free.checked;
 			fee.required = ! free.checked && wasRequired;
-			button.textContent = free.checked ? button.dataset.labelFree : button.dataset.label;
+			sync();
 		} );
+		fee.addEventListener( 'input', sync );
+		sync();
 	}() );
 	</script>
 
