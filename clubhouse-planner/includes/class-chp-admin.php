@@ -247,8 +247,21 @@ class CHP_Admin {
 			$this->redirect( $url, 'overlap' );
 		}
 
-		// Free of charge: no payment step, so the booking is confirmed straight away.
+		// Free of charge: no payment step, so the booking is confirmed straight away. That is the case when
+		// "Free of charge" is ticked and also when the fee turns out to be 0 (typed or the standard fee).
 		$free = CHP_Bookings::AWAITING_PAYMENT === $to && ! empty( $_POST['free'] );
+		$fee  = null;
+		if ( CHP_Bookings::AWAITING_PAYMENT === $to && ! $free ) {
+			$fee_input = isset( $_POST['fee'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['fee'] ) ) ) : '';
+			if ( '' === $fee_input ) {
+				if ( ! CHP_Bookings::is_local( $booking ) ) {
+					$this->redirect( $url, 'fee' );
+				}
+				$fee_input = (string) CHP_Settings::standard_fee( (string) $booking->slot );
+			}
+			$fee  = absint( $fee_input );
+			$free = 0 === $fee;
+		}
 		if ( $free ) {
 			if ( ! CHP_Bookings::set_fee( $id, 0 ) ) {
 				$this->redirect( $url, 'failed' );
@@ -257,17 +270,8 @@ class CHP_Admin {
 			if ( '' === $note ) {
 				$note = __( 'Free of charge – booking confirmed without payment.', 'clubhouse-planner' );
 			}
-		} elseif ( CHP_Bookings::AWAITING_PAYMENT === $to ) {
-			$fee_input = isset( $_POST['fee'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['fee'] ) ) ) : '';
-			if ( '' === $fee_input ) {
-				if ( ! CHP_Bookings::is_local( $booking ) ) {
-					$this->redirect( $url, 'fee' );
-				}
-				$fee_input = (string) CHP_Settings::standard_fee( (string) $booking->slot );
-			}
-			if ( ! CHP_Bookings::set_fee( $id, absint( $fee_input ) ) ) {
-				$this->redirect( $url, 'failed' );
-			}
+		} elseif ( null !== $fee && ! CHP_Bookings::set_fee( $id, $fee ) ) {
+			$this->redirect( $url, 'failed' );
 		}
 
 		if ( ! CHP_Bookings::set_status( $id, $to, $note ) ) {

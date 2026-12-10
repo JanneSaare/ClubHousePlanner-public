@@ -306,5 +306,8 @@ return array(
 		'I have read and understood the %s' => 'Jag har läst och förstått %s',
 		'house rules' => 'ordningsreglerna',
 		'Choose the page with the house rules. The booking form then has a mandatory checkbox "I have read and understood the house rules" and the link opens the page in a pop-up window. Without a page the checkbox is not shown.' => 'Välj sidan med ordningsreglerna. Bokningsformuläret får då en obligatorisk kryssruta "Jag har läst och förstått ordningsreglerna" och länken öppnar sidan i ett popup-fönster. Utan vald sida visas ingen kryssruta.',
+		'Confirmed – free of charge' => 'Bekräftad – kostnadsfri',
+		'Your booking is now confirmed. It is free of charge, so no payment is needed. Welcome!' => 'Din bokning är nu bekräftad. Den är kostnadsfri, så ingen betalning behövs. Välkommen!',
+		'A fee of 0 kr counts as free of charge in the same way, whether you type it or it comes from the standard fee.' => 'En avgift på 0 kr räknas som kostnadsfri på samma sätt, oavsett om du skriver in den eller den kommer från standardavgiften.',
 	),
 );

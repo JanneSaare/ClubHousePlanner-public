@@ -927,3 +927,12 @@ msgstr "Rubrik"
 
 msgid "The caption is the name shown together with the hours, e.g. \"Whole day 11:00–11:00\". Leave it empty to use the default name."
 msgstr "Rubriken är namnet som visas tillsammans med tiderna, t.ex. \"Heldag 11:00–11:00\". Lämna tomt för att använda standardnamnet."
+
+msgid "Confirmed – free of charge"
+msgstr "Bekräftad – kostnadsfri"
+
+msgid "Your booking is now confirmed. It is free of charge, so no payment is needed. Welcome!"
+msgstr "Din bokning är nu bekräftad. Den är kostnadsfri, så ingen betalning behövs. Välkommen!"
+
+msgid "A fee of 0 kr counts as free of charge in the same way, whether you type it or it comes from the standard fee."
+msgstr "En avgift på 0 kr räknas som kostnadsfri på samma sätt, oavsett om du skriver in den eller den kommer från standardavgiften."

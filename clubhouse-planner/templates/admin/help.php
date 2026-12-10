@@ -33,6 +33,7 @@ $can_settings = current_user_can( 'manage_options' );
 		</li>
 		<li><?php esc_html_e( 'Approve the request (the requester gets payment instructions) or deny it (the requester gets your reason).', 'clubhouse-planner' ); ?></li>
 		<li><?php esc_html_e( 'If the booking is free, tick "Free of charge" next to the fee before approving. The payment email is skipped and the booking is confirmed directly, so the requester gets the confirmation email straight away.', 'clubhouse-planner' ); ?></li>
+		<li><?php esc_html_e( 'A fee of 0 kr counts as free of charge in the same way, whether you type it or it comes from the standard fee.', 'clubhouse-planner' ); ?></li>
 		<li><?php esc_html_e( 'When the payment has arrived, press "Payment received – confirm booking". The requester gets a confirmation.', 'clubhouse-planner' ); ?></li>
 		<li><?php esc_html_e( 'If the booking has to be called off later, press "Cancel booking". The period becomes free again and the requester is told.', 'clubhouse-planner' ); ?></li>
 	</ol>
